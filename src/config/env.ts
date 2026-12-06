@@ -13,10 +13,10 @@ const envSchema = z.object({
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("orders@printing3d.com"),
-  PORT: z.coerce.number().default(3000),
+  PORT: z.coerce.number().default(4000),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   FRONTEND_URL: z.string().default("http://localhost:3001"),
-  API_URL: z.string().default("http://localhost:3000"),
+  API_URL: z.string().default("http://localhost:4000"),
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -2,9 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { HeroSection } from "@/components/home/HeroSection";
 import { FeaturedModels } from "@/components/home/FeaturedModels";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { API_URL } from "@/lib/api";
 import type { ApiResponse, Model3D } from "@/types";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 async function getFeaturedModels(): Promise<Model3D[]> {
   try {

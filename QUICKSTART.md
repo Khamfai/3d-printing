@@ -169,7 +169,7 @@ cp .env.example .env.local
 At minimum, ensure the backend API URL is set:
 
 ```dotenv
-NEXT_PUBLIC_API_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:4000
 ```
 
 ---
@@ -178,7 +178,7 @@ NEXT_PUBLIC_API_URL=http://localhost:3000
 
 You need to run both the backend and frontend servers simultaneously. Open two terminal windows or tabs.
 
-### Terminal 1 - Backend (port 3000)
+### Terminal 1 - Backend (port 4000)
 
 From the project root:
 
@@ -186,7 +186,7 @@ From the project root:
 bun run dev
 ```
 
-The backend server starts at: **http://localhost:3000**
+The backend server starts at: **http://localhost:4000**
 
 ### Terminal 2 - Frontend (port 3001)
 
@@ -222,7 +222,7 @@ Use these credentials to log in via the frontend or to obtain JWT tokens from th
 
 Interactive API documentation is available via Swagger UI once the backend is running:
 
-**http://localhost:3000/swagger**
+**http://localhost:4000/swagger**
 
 The Swagger UI provides:
 
@@ -272,13 +272,13 @@ This must be run any time `prisma/schema.prisma` is modified.
 
 ### Port already in use
 
-**Symptom:** `Error: listen EADDRINUSE :::3000` or `:::3001`
+**Symptom:** `Error: listen EADDRINUSE :::4000` or `:::3001`
 
 **Fix:** Kill the process occupying the port:
 
 ```bash
 # Find the process using the port
-lsof -i :3000
+lsof -i :4000
 
 # Kill it by PID
 kill -9 <PID>
@@ -327,8 +327,8 @@ source ~/.bashrc   # or ~/.zshrc
 
 **Fix:**
 
-1. Confirm the backend is running on port 3000.
-2. Ensure `NEXT_PUBLIC_API_URL` is set to `http://localhost:3000` in `frontend/.env.local`.
+1. Confirm the backend is running on port 4000.
+2. Ensure `NEXT_PUBLIC_API_URL` is set to `http://localhost:4000` in `frontend/.env.local`.
 3. If you see CORS errors, verify the backend has CORS configured to allow requests from `http://localhost:3001`.
 
 ---

@@ -248,7 +248,7 @@ Frontend: Next.js 14 + Tailwind CSS + Three.js + Zustand.
 |   |
 |   |-- next.config.js                  # Next.js configuration. Allows remote images from *.r2.dev and
 |   |                                   #   *.r2.cloudflarestorage.com domains. Exposes NEXT_PUBLIC_API_URL
-|   |                                   #   environment variable with localhost:3000 default.
+|   |                                   #   environment variable with localhost:4000 default.
 |   |
 |   |-- tailwind.config.ts             # Tailwind CSS configuration. Scans src/app and src/components
 |   |                                   #   for class usage. Extends theme with: brand color palette
