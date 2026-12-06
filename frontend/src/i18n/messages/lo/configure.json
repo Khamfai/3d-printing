@@ -1,0 +1,13 @@
+{
+  "title": "ຕັ້ງຄ່າການພິມ",
+  "configuring": "ກຳລັງຕັ້ງຄ່າ: {name}",
+  "description": "ເລືອກວັດສະດຸ ແລະ ການຕັ້ງຄ່າສຳລັບງານພິມຂອງທ່ານ",
+  "quality": "ຄຸນນະພາບ",
+  "qualityOption": "{label} - {description}",
+  "infill": "ຄວາມໜາແໜ້ນພາຍໃນ: {percent}%",
+  "quantity": "ຈຳນວນ",
+  "decreaseQuantity": "ຫຼຸດຈຳນວນ",
+  "increaseQuantity": "ເພີ່ມຈຳນວນ",
+  "addToCart": "ເພີ່ມໃສ່ກະຕ່າ",
+  "customModel": "ໂມເດວກຳນົດເອງ"
+}

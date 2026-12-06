@@ -1,0 +1,18 @@
+{
+  "title": "Shopping Cart",
+  "emptyTitle": "Your cart is empty",
+  "emptyDescription": "Add some 3D models to get started",
+  "browseGallery": "Browse Gallery",
+  "itemsInCart": "{count, plural, one {# item} other {# items}} in your cart",
+  "orderSummary": "Order Summary",
+  "total": "Total",
+  "proceedToCheckout": "Proceed to Checkout",
+  "drawerTitle": "Cart ({count})",
+  "closeCart": "Close cart",
+  "viewCartAndCheckout": "View Cart & Checkout",
+  "infill": "{percent}% infill",
+  "decreaseQuantity": "Decrease quantity",
+  "increaseQuantity": "Increase quantity",
+  "remove": "Remove",
+  "eachPrice": "{price} each"
+}

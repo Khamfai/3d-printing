@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { OrderCard } from "@/components/order/OrderCard";
 import { Pagination } from "@/components/ui/Pagination";
@@ -10,6 +11,7 @@ import { ordersAPI } from "@/services/orders.service";
 import type { Order } from "@/types";
 
 export default function OrdersPage() {
+  const t = useTranslations("dashboard");
   const [orders, setOrders] = useState<Order[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -25,7 +27,7 @@ export default function OrdersPage() {
 
   return (
     <div className="container-page">
-      <PageHeader title="My Orders" description="View and track all your orders" />
+      <PageHeader title={t("orders.title")} description={t("orders.description")} />
 
       {isLoading ? (
         <div className="space-y-3">
@@ -34,7 +36,7 @@ export default function OrdersPage() {
           ))}
         </div>
       ) : orders.length === 0 ? (
-        <EmptyState title="No orders yet" description="Your order history will appear here" />
+        <EmptyState title={t("noOrders")} description={t("orders.emptyDesc")} />
       ) : (
         <>
           <div className="space-y-3">

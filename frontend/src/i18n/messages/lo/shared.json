@@ -1,0 +1,86 @@
+{
+  "common": {
+    "skipToContent": "ຂ້າມໄປຫາເນື້ອຫາຫຼັກ",
+    "close": "ປິດ",
+    "previous": "ກ່ອນໜ້າ",
+    "next": "ຖັດໄປ",
+    "pageOf": "ໜ້າ {page} ຈາກ {total}",
+    "pagination": "ການແບ່ງໜ້າ",
+    "loading": "ກຳລັງໂຫຼດ...",
+    "save": "ບັນທຶກ",
+    "cancel": "ຍົກເລີກ",
+    "edit": "ແກ້ໄຂ",
+    "delete": "ລຶບ",
+    "back": "ກັບຄືນ",
+    "retry": "ລອງໃໝ່",
+    "errorGeneric": "ເກີດຂໍ້ຜິດພາດ. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.",
+    "itemCount": "{count, plural, other {# ລາຍການ}}",
+    "cartLabel": "ກະຕ່າສິນຄ້າ ({count, plural, other {# ລາຍການ}})",
+    "toggleMenu": "ເປີດ/ປິດເມນູ"
+  },
+  "nav": {
+    "mainNavigation": "ເມນູຫຼັກ",
+    "home": "ໜ້າຫຼັກ",
+    "gallery": "ຄັງໂມເດວ",
+    "upload": "ອັບໂຫຼດ",
+    "dashboard": "ແຜງຄວບຄຸມ",
+    "myOrders": "ຄຳສັ່ງຊື້ຂອງຂ້ອຍ",
+    "myModels": "ໂມເດວຂອງຂ້ອຍ",
+    "orders": "ຄຳສັ່ງຊື້",
+    "materials": "ວັດສະດຸ",
+    "models": "ໂມເດວ",
+    "pricing": "ລາຄາ",
+    "login": "ເຂົ້າສູ່ລະບົບ",
+    "logout": "ອອກຈາກລະບົບ",
+    "signUp": "ລົງທະບຽນ",
+    "adminPanel": "ໜ້າຜູ້ດູແລລະບົບ",
+    "adminTagline": "ຈັດການບໍລິການພິມ 3D ຂອງທ່ານ"
+  },
+  "footer": {
+    "tagline": "ບໍລິການພິມ 3D ແບບມືອາຊີບ. ອັບໂຫຼດ, ຕັ້ງຄ່າ ແລະ ສັ່ງພິມອອນລາຍໄດ້ທັນທີ.",
+    "services": "ບໍລິການ",
+    "modelGallery": "ຄັງໂມເດວ",
+    "uploadModel": "ອັບໂຫຼດໂມເດວ",
+    "materials": "ວັດສະດຸ",
+    "account": "ບັນຊີ",
+    "login": "ເຂົ້າສູ່ລະບົບ",
+    "signUp": "ລົງທະບຽນ",
+    "dashboard": "ແຜງຄວບຄຸມ",
+    "support": "ຊ່ວຍເຫຼືອ",
+    "contactUs": "ຕິດຕໍ່ພວກເຮົາ",
+    "faq": "ຄຳຖາມທີ່ພົບເລື້ອຍ",
+    "shippingInfo": "ຂໍ້ມູນການຈັດສົ່ງ",
+    "copyright": "© {year} Print3D. ສະຫງວນລິຂະສິດ."
+  },
+  "metadata": {
+    "siteName": "ບໍລິການພິມ 3D",
+    "description": "ບໍລິການພິມ 3D ແບບມືອາຊີບ - ອັບໂຫຼດໂມເດວ, ຕັ້ງຄ່າ ແລະ ສັ່ງພິມອອນລາຍ."
+  },
+  "orderStatus": {
+    "PENDING": "ລໍຖ້າດຳເນີນການ",
+    "PAID": "ຈ່າຍແລ້ວ",
+    "PRINTING": "ກຳລັງພິມ",
+    "FINISHED": "ພິມສຳເລັດ",
+    "SHIPPED": "ຈັດສົ່ງແລ້ວ",
+    "COMPLETED": "ສຳເລັດ",
+    "CANCELLED": "ຍົກເລີກແລ້ວ",
+    "cancelledBanner": "ຄຳສັ່ງຊື້ນີ້ຖືກຍົກເລີກແລ້ວ"
+  },
+  "quality": {
+    "DRAFT": {
+      "label": "ແບບຮ່າງ",
+      "description": "ຊັ້ນ 0.3mm - ໄວ, ລາຍລະອຽດໜ້ອຍ"
+    },
+    "STANDARD": {
+      "label": "ມາດຕະຖານ",
+      "description": "ຊັ້ນ 0.2mm - ສົມດຸນ"
+    },
+    "HIGH": {
+      "label": "ຄຸນນະພາບສູງ",
+      "description": "ຊັ້ນ 0.1mm - ຊ້າ, ລາຍລະອຽດສູງ"
+    }
+  },
+  "language": {
+    "label": "ພາສາ"
+  }
+}

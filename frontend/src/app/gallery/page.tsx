@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { ModelCard } from "@/components/gallery/ModelCard";
 import { GalleryFilters } from "@/components/gallery/GalleryFilters";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -11,6 +12,7 @@ import { modelsAPI } from "@/services/models.service";
 import type { Model3D } from "@/types";
 
 export default function GalleryPage() {
+  const t = useTranslations("gallery");
   const [models, setModels] = useState<Model3D[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -47,8 +49,8 @@ export default function GalleryPage() {
   return (
     <div className="container-page">
       <PageHeader
-        title="3D Model Gallery"
-        description="Browse our collection of sample 3D models ready for printing"
+        title={t("title")}
+        description={t("description")}
       />
 
       <GalleryFilters
@@ -71,8 +73,8 @@ export default function GalleryPage() {
         </div>
       ) : filtered.length === 0 ? (
         <EmptyState
-          title="No models found"
-          description={search ? "Try a different search term" : "No sample models available yet"}
+          title={t("emptyTitle")}
+          description={search ? t("emptySearch") : t("emptyNoSamples")}
         />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

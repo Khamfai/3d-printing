@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { useDebounce } from "./useDebounce";
 import { pricingAPI } from "@/services/pricing.service";
 import type { PriceEstimate, PrintConfig } from "@/types";
@@ -8,7 +9,10 @@ import type { PriceEstimate, PrintConfig } from "@/types";
 export function usePricing(config: Partial<PrintConfig>) {
   const [estimate, setEstimate] = useState<PriceEstimate | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // null = no error; { message: null } = failed without a server message (translated on return,
+  // so switching language does not refetch the estimate).
+  const [error, setError] = useState<{ message: string | null } | null>(null);
+  const t = useTranslations("pricing");
 
   const debouncedConfig = useDebounce(config, 300);
 
@@ -28,7 +32,7 @@ export function usePricing(config: Partial<PrintConfig>) {
         });
         if (res.data) setEstimate(res.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to estimate price");
+        setError({ message: err instanceof Error ? err.message : null });
       } finally {
         setIsLoading(false);
       }
@@ -37,5 +41,7 @@ export function usePricing(config: Partial<PrintConfig>) {
     fetchEstimate();
   }, [debouncedConfig]);
 
-  return { estimate, isLoading, error };
+  const errorMessage = error ? error.message ?? t("estimateFailed") : null;
+
+  return { estimate, isLoading, error: errorMessage };
 }

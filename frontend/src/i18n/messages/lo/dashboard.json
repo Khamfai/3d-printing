@@ -1,0 +1,31 @@
+{
+  "welcome": "ຍິນດີຕ້ອນຮັບກັບມາ, {name}",
+  "defaultName": "ຜູ້ໃຊ້",
+  "description": "ຈັດການຄຳສັ່ງຊື້ ແລະ ໂມເດວທີ່ທ່ານອັບໂຫຼດ",
+  "uploadModel": "ອັບໂຫຼດໂມເດວ",
+  "uploadModelDesc": "ອັບໂຫຼດໂມເດວ 3D ໃໝ່",
+  "browseGallery": "ເບິ່ງຄັງໂມເດວ",
+  "browseGalleryDesc": "ສຳຫຼວດໂມເດວຕົວຢ່າງ",
+  "myOrders": "ຄຳສັ່ງຊື້ຂອງຂ້ອຍ",
+  "myOrdersDesc": "ເບິ່ງປະຫວັດຄຳສັ່ງຊື້",
+  "recentOrders": "ຄຳສັ່ງຊື້ລ່າສຸດ",
+  "noOrders": "ຍັງບໍ່ມີຄຳສັ່ງຊື້",
+  "noOrdersDesc": "ສັ່ງຊື້ຄັ້ງທຳອິດຂອງທ່ານເພື່ອເລີ່ມຕົ້ນ",
+  "orders": {
+    "title": "ຄຳສັ່ງຊື້ຂອງຂ້ອຍ",
+    "description": "ເບິ່ງ ແລະ ຕິດຕາມຄຳສັ່ງຊື້ທັງໝົດຂອງທ່ານ",
+    "emptyDesc": "ປະຫວັດຄຳສັ່ງຊື້ຂອງທ່ານຈະສະແດງຢູ່ບ່ອນນີ້"
+  },
+  "orderDetail": {
+    "notFound": "ບໍ່ພົບຄຳສັ່ງຊື້",
+    "backToOrders": "ກັບໄປໜ້າຄຳສັ່ງຊື້",
+    "title": "ຄຳສັ່ງຊື້ #{id}",
+    "placedOn": "ສັ່ງຊື້ເມື່ອ {date}",
+    "items": "ລາຍການໃນຄຳສັ່ງຊື້",
+    "modelFallback": "ໂມເດວ",
+    "infill": "ຄວາມໜາແໜ້ນພາຍໃນ {percent}%",
+    "quantity": "ຈຳນວນ: {quantity}",
+    "status": "ສະຖານະ",
+    "total": "ລວມທັງໝົດ"
+  }
+}

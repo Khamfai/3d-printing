@@ -1,0 +1,20 @@
+{
+  "title": "ຄັງໂມເດວ 3D",
+  "description": "ເລືອກເບິ່ງໂມເດວ 3D ຕົວຢ່າງທີ່ພ້ອມສຳລັບການພິມ",
+  "searchPlaceholder": "ຄົ້ນຫາໂມເດວ...",
+  "searchLabel": "ຄົ້ນຫາໂມເດວ",
+  "allCategories": "ທຸກໝວດໝູ່",
+  "filterByCategory": "ກັ່ນຕອງຕາມໝວດໝູ່",
+  "emptyTitle": "ບໍ່ພົບໂມເດວ",
+  "emptySearch": "ລອງຄົ້ນຫາດ້ວຍຄຳອື່ນ",
+  "emptyNoSamples": "ຍັງບໍ່ມີໂມເດວຕົວຢ່າງ",
+  "generalCategory": "ທົ່ວໄປ",
+  "notFoundTitle": "ບໍ່ພົບໂມເດວ",
+  "notFoundDescription": "ບໍ່ມີໂມເດວທີ່ທ່ານກຳລັງຊອກຫາ.",
+  "backToGallery": "ກັບໄປຄັງໂມເດວ",
+  "format": "ຮູບແບບໄຟລ໌",
+  "category": "ໝວດໝູ່",
+  "dimensions": "ຂະໜາດ",
+  "volume": "ປະລິມາດ",
+  "printThis": "ພິມໂມເດວນີ້"
+}

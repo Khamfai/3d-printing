@@ -1,0 +1,16 @@
+{
+  "material": "Material",
+  "perGram": "{price}/g",
+  "color": "Color",
+  "selectColor": "Select {name} color",
+  "selectedColor": "Selected: {name}",
+  "estimateTitle": "Price Estimate",
+  "materialCost": "Material cost",
+  "timeCost": "Print time cost",
+  "estimatedTime": "Est. print time",
+  "hours": "{hours}h",
+  "pricePerUnit": "Price per unit",
+  "total": "Total",
+  "selectMaterialPrompt": "Select a material to see pricing",
+  "estimateFailed": "Failed to estimate price"
+}

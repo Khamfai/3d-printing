@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -11,6 +12,9 @@ import { materialsAPI } from "@/services/materials.service";
 import type { Material } from "@/types";
 
 export default function AdminMaterialsPage() {
+  const t = useTranslations("admin.materials");
+  const tAdmin = useTranslations("admin");
+  const tCommon = useTranslations("common");
   const [materials, setMaterials] = useState<Material[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -68,7 +72,7 @@ export default function AdminMaterialsPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this material?")) return;
+    if (!confirm(t("deleteConfirm"))) return;
     await materialsAPI.delete(id);
     loadMaterials();
   };
@@ -76,9 +80,9 @@ export default function AdminMaterialsPage() {
   return (
     <div>
       <PageHeader
-        title="Materials"
-        description="Manage printing materials and their properties"
-        action={<Button onClick={openCreate}>Add Material</Button>}
+        title={t("title")}
+        description={t("description")}
+        action={<Button onClick={openCreate}>{t("add")}</Button>}
       />
 
       {isLoading ? (
@@ -96,11 +100,11 @@ export default function AdminMaterialsPage() {
                   <div className="flex items-center gap-3">
                     <h3 className="font-semibold text-gray-900">{mat.name}</h3>
                     <span className={`text-xs px-2 py-0.5 rounded-full ${mat.isActive ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}>
-                      {mat.isActive ? "Active" : "Inactive"}
+                      {mat.isActive ? tAdmin("active") : tAdmin("inactive")}
                     </span>
                   </div>
                   <p className="text-sm text-gray-500 mt-1">
-                    Density: {mat.density} g/cm&sup3; &middot; Cost: ${mat.costPerGram}/g
+                    {t("density", { density: mat.density })} &middot; {t("cost", { cost: mat.costPerGram })}
                   </p>
                   {mat.description && (
                     <p className="text-xs text-gray-400 mt-1">{mat.description}</p>
@@ -119,8 +123,8 @@ export default function AdminMaterialsPage() {
                   )}
                 </div>
                 <div className="flex gap-2">
-                  <Button variant="outline" size="sm" onClick={() => openEdit(mat)}>Edit</Button>
-                  <Button variant="danger" size="sm" onClick={() => handleDelete(mat.id)}>Delete</Button>
+                  <Button variant="outline" size="sm" onClick={() => openEdit(mat)}>{tCommon("edit")}</Button>
+                  <Button variant="danger" size="sm" onClick={() => handleDelete(mat.id)}>{tCommon("delete")}</Button>
                 </div>
               </CardContent>
             </Card>
@@ -128,17 +132,17 @@ export default function AdminMaterialsPage() {
         </div>
       )}
 
-      <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={editingId ? "Edit Material" : "Add Material"}>
+      <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={editingId ? t("editTitle") : t("add")}>
         <div className="space-y-4">
-          <Input label="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-          <Input label="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+          <Input label={t("fields.name")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+          <Input label={t("fields.description")} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
           <div className="grid grid-cols-2 gap-4">
-            <Input label="Density (g/cm3)" type="number" step="0.01" value={form.density} onChange={(e) => setForm({ ...form, density: e.target.value })} required />
-            <Input label="Cost per gram ($)" type="number" step="0.001" value={form.costPerGram} onChange={(e) => setForm({ ...form, costPerGram: e.target.value })} required />
+            <Input label={t("fields.density")} type="number" step="0.01" value={form.density} onChange={(e) => setForm({ ...form, density: e.target.value })} required />
+            <Input label={t("fields.costPerGram")} type="number" step="0.001" value={form.costPerGram} onChange={(e) => setForm({ ...form, costPerGram: e.target.value })} required />
           </div>
           <div className="flex justify-end gap-3 pt-4">
-            <Button variant="outline" onClick={() => setShowModal(false)}>Cancel</Button>
-            <Button onClick={handleSave} isLoading={isSaving}>{editingId ? "Update" : "Create"}</Button>
+            <Button variant="outline" onClick={() => setShowModal(false)}>{tCommon("cancel")}</Button>
+            <Button onClick={handleSave} isLoading={isSaving}>{editingId ? tAdmin("update") : tAdmin("create")}</Button>
           </div>
         </div>
       </Modal>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -14,6 +15,7 @@ import type { Order } from "@/types";
 
 export default function DashboardPage() {
   const { user } = useAuthStore();
+  const t = useTranslations("dashboard");
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -26,8 +28,8 @@ export default function DashboardPage() {
   return (
     <div className="container-page">
       <PageHeader
-        title={`Welcome back, ${user?.name || "User"}`}
-        description="Manage your orders and uploaded models"
+        title={t("welcome", { name: user?.name || t("defaultName") })}
+        description={t("description")}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -40,8 +42,8 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <div>
-                <p className="font-semibold text-gray-900">Upload Model</p>
-                <p className="text-sm text-gray-500">Upload a new 3D model</p>
+                <p className="font-semibold text-gray-900">{t("uploadModel")}</p>
+                <p className="text-sm text-gray-500">{t("uploadModelDesc")}</p>
               </div>
             </CardContent>
           </Card>
@@ -56,8 +58,8 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <div>
-                <p className="font-semibold text-gray-900">Browse Gallery</p>
-                <p className="text-sm text-gray-500">Explore sample models</p>
+                <p className="font-semibold text-gray-900">{t("browseGallery")}</p>
+                <p className="text-sm text-gray-500">{t("browseGalleryDesc")}</p>
               </div>
             </CardContent>
           </Card>
@@ -72,8 +74,8 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <div>
-                <p className="font-semibold text-gray-900">My Orders</p>
-                <p className="text-sm text-gray-500">View order history</p>
+                <p className="font-semibold text-gray-900">{t("myOrders")}</p>
+                <p className="text-sm text-gray-500">{t("myOrdersDesc")}</p>
               </div>
             </CardContent>
           </Card>
@@ -81,7 +83,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Recent Orders */}
-      <h2 className="text-xl font-bold text-gray-900 mb-4">Recent Orders</h2>
+      <h2 className="text-xl font-bold text-gray-900 mb-4">{t("recentOrders")}</h2>
       {isLoading ? (
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
@@ -90,9 +92,9 @@ export default function DashboardPage() {
         </div>
       ) : orders.length === 0 ? (
         <EmptyState
-          title="No orders yet"
-          description="Place your first order to get started"
-          action={<Link href="/gallery"><Button>Browse Gallery</Button></Link>}
+          title={t("noOrders")}
+          description={t("noOrdersDesc")}
+          action={<Link href="/gallery"><Button>{t("browseGallery")}</Button></Link>}
         />
       ) : (
         <div className="space-y-3">

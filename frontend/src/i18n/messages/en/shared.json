@@ -1,0 +1,86 @@
+{
+  "common": {
+    "skipToContent": "Skip to main content",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}",
+    "pagination": "Pagination",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "retry": "Try again",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "cartLabel": "Cart ({count, plural, one {# item} other {# items}})",
+    "toggleMenu": "Toggle menu"
+  },
+  "nav": {
+    "mainNavigation": "Main navigation",
+    "home": "Home",
+    "gallery": "Gallery",
+    "upload": "Upload",
+    "dashboard": "Dashboard",
+    "myOrders": "My Orders",
+    "myModels": "My Models",
+    "orders": "Orders",
+    "materials": "Materials",
+    "models": "Models",
+    "pricing": "Pricing",
+    "login": "Login",
+    "logout": "Logout",
+    "signUp": "Sign Up",
+    "adminPanel": "Admin Panel",
+    "adminTagline": "Manage your 3D printing service"
+  },
+  "footer": {
+    "tagline": "Professional 3D printing service. Upload, configure, and order your prints online.",
+    "services": "Services",
+    "modelGallery": "Model Gallery",
+    "uploadModel": "Upload Model",
+    "materials": "Materials",
+    "account": "Account",
+    "login": "Login",
+    "signUp": "Sign Up",
+    "dashboard": "Dashboard",
+    "support": "Support",
+    "contactUs": "Contact Us",
+    "faq": "FAQ",
+    "shippingInfo": "Shipping Info",
+    "copyright": "© {year} Print3D. All rights reserved."
+  },
+  "metadata": {
+    "siteName": "3D Printing Service",
+    "description": "Professional 3D printing service - Upload your model, configure, and order prints online."
+  },
+  "orderStatus": {
+    "PENDING": "Pending",
+    "PAID": "Paid",
+    "PRINTING": "Printing",
+    "FINISHED": "Finished",
+    "SHIPPED": "Shipped",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled",
+    "cancelledBanner": "Order Cancelled"
+  },
+  "quality": {
+    "DRAFT": {
+      "label": "Draft",
+      "description": "0.3mm layers - Fast, less detail"
+    },
+    "STANDARD": {
+      "label": "Standard",
+      "description": "0.2mm layers - Balanced"
+    },
+    "HIGH": {
+      "label": "High Quality",
+      "description": "0.1mm layers - Slow, fine detail"
+    }
+  },
+  "language": {
+    "label": "Language"
+  }
+}

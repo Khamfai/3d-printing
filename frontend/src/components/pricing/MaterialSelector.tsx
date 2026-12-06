@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { Material } from "@/types";
 
@@ -9,10 +10,23 @@ interface MaterialSelectorProps {
   onSelect: (material: Material) => void;
 }
 
+const COST_PER_GRAM_DECIMALS = 3;
+
 export function MaterialSelector({ materials, selectedId, onSelect }: MaterialSelectorProps) {
+  const t = useTranslations("pricing");
+  const format = useFormatter();
+
+  const formatCostPerGram = (cost: number) =>
+    format.number(cost, {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: COST_PER_GRAM_DECIMALS,
+      maximumFractionDigits: COST_PER_GRAM_DECIMALS,
+    });
+
   return (
     <div className="space-y-3">
-      <label className="block text-sm font-medium text-gray-700">Material</label>
+      <label className="block text-sm font-medium text-gray-700">{t("material")}</label>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {materials.map((material) => (
           <button
@@ -28,7 +42,7 @@ export function MaterialSelector({ materials, selectedId, onSelect }: MaterialSe
             <p className="font-medium text-gray-900">{material.name}</p>
             <p className="text-xs text-gray-500 mt-1">{material.description}</p>
             <p className="text-xs text-brand-600 mt-2 font-medium">
-              ${material.costPerGram.toFixed(3)}/g
+              {t("perGram", { price: formatCostPerGram(material.costPerGram) })}
             </p>
           </button>
         ))}

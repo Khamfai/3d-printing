@@ -1,17 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { Badge } from "@/components/ui/Badge";
 import { Pagination } from "@/components/ui/Pagination";
 import { modelsAPI } from "@/services/models.service";
-import { formatDate } from "@/lib/utils";
+import { useFormat } from "@/i18n/useFormat";
 import type { Model3D } from "@/types";
 
 export default function AdminModelsPage() {
+  const t = useTranslations("admin.models");
+  const tCommon = useTranslations("common");
+  const format = useFormat();
   const [models, setModels] = useState<Model3D[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -28,14 +31,14 @@ export default function AdminModelsPage() {
   useEffect(() => { loadModels(); }, [page]);
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this model?")) return;
+    if (!confirm(t("deleteConfirm"))) return;
     await modelsAPI.delete(id);
     loadModels();
   };
 
   return (
     <div>
-      <PageHeader title="3D Models" description="Manage sample and user-uploaded models" />
+      <PageHeader title={t("title")} description={t("description")} />
 
       {isLoading ? (
         <div className="space-y-3">
@@ -49,12 +52,12 @@ export default function AdminModelsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b text-left text-gray-500">
-                  <th className="pb-3 font-medium">Name</th>
-                  <th className="pb-3 font-medium">Format</th>
-                  <th className="pb-3 font-medium">Category</th>
-                  <th className="pb-3 font-medium">Type</th>
-                  <th className="pb-3 font-medium">Date</th>
-                  <th className="pb-3 font-medium text-right">Actions</th>
+                  <th className="pb-3 font-medium">{t("columns.name")}</th>
+                  <th className="pb-3 font-medium">{t("columns.format")}</th>
+                  <th className="pb-3 font-medium">{t("columns.category")}</th>
+                  <th className="pb-3 font-medium">{t("columns.type")}</th>
+                  <th className="pb-3 font-medium">{t("columns.date")}</th>
+                  <th className="pb-3 font-medium text-right">{t("columns.actions")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -65,14 +68,14 @@ export default function AdminModelsPage() {
                     <td className="py-3">{model.category || "-"}</td>
                     <td className="py-3">
                       {model.isSample ? (
-                        <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Sample</span>
+                        <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">{t("sample")}</span>
                       ) : (
-                        <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Upload</span>
+                        <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{t("upload")}</span>
                       )}
                     </td>
-                    <td className="py-3 text-gray-500">{formatDate(model.createdAt)}</td>
+                    <td className="py-3 text-gray-500">{format.date(model.createdAt)}</td>
                     <td className="py-3 text-right">
-                      <Button variant="danger" size="sm" onClick={() => handleDelete(model.id)}>Delete</Button>
+                      <Button variant="danger" size="sm" onClick={() => handleDelete(model.id)}>{tCommon("delete")}</Button>
                     </td>
                   </tr>
                 ))}

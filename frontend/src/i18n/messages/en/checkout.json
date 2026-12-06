@@ -1,0 +1,24 @@
+{
+  "title": "Checkout",
+  "shippingAddress": "Shipping Address",
+  "street": "Street",
+  "city": "City",
+  "state": "State",
+  "postalCode": "Postal Code",
+  "country": "Country",
+  "notes": "Notes (optional)",
+  "notesPlaceholder": "Special instructions...",
+  "orderSummary": "Order Summary",
+  "quantity": "Qty: {quantity}",
+  "total": "Total",
+  "placeOrder": "Place Order - {total}",
+  "stripeNotice": "Payment will be processed via Stripe after order confirmation",
+  "orderFailed": "Order failed",
+  "success": {
+    "title": "Order Placed!",
+    "message": "Thank you for your order. We’ll start processing it soon.",
+    "orderNumber": "Order #{id}",
+    "viewOrder": "View Order",
+    "continueBrowsing": "Continue Browsing"
+  }
+}

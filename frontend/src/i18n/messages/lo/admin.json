@@ -1,0 +1,87 @@
+{
+  "active": "ເປີດໃຊ້ງານ",
+  "inactive": "ປິດໃຊ້ງານ",
+  "create": "ສ້າງ",
+  "update": "ອັບເດດ",
+  "dashboard": {
+    "title": "ແຜງຄວບຄຸມຜູ້ດູແລລະບົບ",
+    "description": "ພາບລວມຂອງບໍລິການພິມ 3D ຂອງທ່ານ",
+    "totalOrders": "ຄຳສັ່ງຊື້ທັງໝົດ",
+    "pendingOrders": "ຄຳສັ່ງຊື້ທີ່ລໍຖ້າດຳເນີນການ",
+    "totalRevenue": "ລາຍຮັບທັງໝົດ",
+    "recentOrders": "ຄຳສັ່ງຊື້ລ່າສຸດ",
+    "noOrders": "ຍັງບໍ່ມີຄຳສັ່ງຊື້"
+  },
+  "orders": {
+    "title": "ຈັດການຄຳສັ່ງຊື້",
+    "description": "ເບິ່ງ ແລະ ຈັດການຄຳສັ່ງຊື້ທັງໝົດຂອງລູກຄ້າ",
+    "allStatuses": "ທຸກສະຖານະ",
+    "filterByStatus": "ກັ່ນຕອງຕາມສະຖານະ"
+  },
+  "orderDetail": {
+    "notFound": "ບໍ່ພົບຄຳສັ່ງຊື້",
+    "backToOrders": "ກັບໄປໜ້າຄຳສັ່ງຊື້",
+    "title": "ຄຳສັ່ງຊື້ #{id}",
+    "customerLine": "{name} ({email}) · {date}",
+    "nextStatus": "ສະຖານະຖັດໄປ",
+    "updateStatus": "ອັບເດດສະຖານະ",
+    "items": "ລາຍການສິນຄ້າ",
+    "modelFallback": "ໂມເດວ",
+    "total": "ລວມທັງໝົດ",
+    "transitions": {
+      "PAID": "ໝາຍວ່າຈ່າຍແລ້ວ",
+      "PRINTING": "ເລີ່ມພິມ",
+      "FINISHED": "ໝາຍວ່າພິມສຳເລັດ",
+      "SHIPPED": "ໝາຍວ່າຈັດສົ່ງແລ້ວ",
+      "COMPLETED": "ໝາຍວ່າສຳເລັດ",
+      "CANCELLED": "ຍົກເລີກຄຳສັ່ງຊື້"
+    }
+  },
+  "materials": {
+    "title": "ວັດສະດຸ",
+    "description": "ຈັດການວັດສະດຸການພິມ ແລະ ຄຸນສົມບັດຂອງມັນ",
+    "add": "ເພີ່ມວັດສະດຸ",
+    "editTitle": "ແກ້ໄຂວັດສະດຸ",
+    "density": "ຄວາມໜາແໜ້ນ: {density} g/cm³",
+    "cost": "ຕົ້ນທຶນ: ${cost}/g",
+    "deleteConfirm": "ລຶບວັດສະດຸນີ້ບໍ?",
+    "fields": {
+      "name": "ຊື່",
+      "description": "ຄຳອະທິບາຍ",
+      "density": "ຄວາມໜາແໜ້ນ (g/cm3)",
+      "costPerGram": "ຕົ້ນທຶນຕໍ່ກຣາມ ($)"
+    }
+  },
+  "models": {
+    "title": "ໂມເດວ 3D",
+    "description": "ຈັດການໂມເດວຕົວຢ່າງ ແລະ ໂມເດວທີ່ຜູ້ໃຊ້ອັບໂຫຼດ",
+    "columns": {
+      "name": "ຊື່",
+      "format": "ຮູບແບບໄຟລ໌",
+      "category": "ໝວດໝູ່",
+      "type": "ປະເພດ",
+      "date": "ວັນທີ",
+      "actions": "ຈັດການ"
+    },
+    "sample": "ຕົວຢ່າງ",
+    "upload": "ອັບໂຫຼດ",
+    "deleteConfirm": "ລຶບໂມເດວນີ້ບໍ?"
+  },
+  "pricing": {
+    "title": "ກົດລະບຽບລາຄາ",
+    "description": "ຕັ້ງຄ່າສູດຄຳນວນລາຄາສຳລັບການປະເມີນລາຄາພິມ",
+    "add": "ເພີ່ມກົດລະບຽບ",
+    "addTitle": "ເພີ່ມກົດລະບຽບລາຄາ",
+    "editTitle": "ແກ້ໄຂກົດລະບຽບລາຄາ",
+    "machine": "ຄ່າເຄື່ອງ: ${cost}/ຊົ່ວໂມງ",
+    "markup": "ກຳໄລເພີ່ມ: {percent}%",
+    "minimum": "ຂັ້ນຕ່ຳ: ${price}",
+    "deleteConfirm": "ລຶບກົດລະບຽບລາຄານີ້ບໍ?",
+    "fields": {
+      "ruleName": "ຊື່ກົດລະບຽບ",
+      "machineCost": "ຄ່າເຄື່ອງ ($/ຊົ່ວໂມງ)",
+      "markup": "ກຳໄລເພີ່ມ (%)",
+      "minimumPrice": "ລາຄາຂັ້ນຕ່ຳ ($)"
+    }
+  }
+}

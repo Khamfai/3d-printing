@@ -1,19 +1,30 @@
-export const mainNav = [
-  { label: "Home", href: "/" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Upload", href: "/upload", auth: true },
+import type { Messages } from "@/i18n/messages/en";
+
+/** A key under the "nav" translation namespace. */
+export type NavLabelKey = keyof Messages["nav"];
+
+export interface NavItem {
+  labelKey: NavLabelKey;
+  href: string;
+  auth?: boolean;
+}
+
+export const mainNav: NavItem[] = [
+  { labelKey: "home", href: "/" },
+  { labelKey: "gallery", href: "/gallery" },
+  { labelKey: "upload", href: "/upload", auth: true },
 ];
 
-export const customerNav = [
-  { label: "Dashboard", href: "/dashboard" },
-  { label: "My Orders", href: "/dashboard/orders" },
-  { label: "My Models", href: "/upload" },
+export const customerNav: NavItem[] = [
+  { labelKey: "dashboard", href: "/dashboard" },
+  { labelKey: "myOrders", href: "/dashboard/orders" },
+  { labelKey: "myModels", href: "/upload" },
 ];
 
-export const adminNav = [
-  { label: "Dashboard", href: "/admin" },
-  { label: "Orders", href: "/admin/orders" },
-  { label: "Materials", href: "/admin/materials" },
-  { label: "Models", href: "/admin/models" },
-  { label: "Pricing", href: "/admin/pricing" },
+export const adminNav: NavItem[] = [
+  { labelKey: "dashboard", href: "/admin" },
+  { labelKey: "orders", href: "/admin/orders" },
+  { labelKey: "materials", href: "/admin/materials" },
+  { labelKey: "models", href: "/admin/models" },
+  { labelKey: "pricing", href: "/admin/pricing" },
 ];

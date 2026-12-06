@@ -1,0 +1,20 @@
+{
+  "title": "3D Model Gallery",
+  "description": "Browse our collection of sample 3D models ready for printing",
+  "searchPlaceholder": "Search models...",
+  "searchLabel": "Search models",
+  "allCategories": "All Categories",
+  "filterByCategory": "Filter by category",
+  "emptyTitle": "No models found",
+  "emptySearch": "Try a different search term",
+  "emptyNoSamples": "No sample models available yet",
+  "generalCategory": "General",
+  "notFoundTitle": "Model Not Found",
+  "notFoundDescription": "The model you’re looking for doesn’t exist.",
+  "backToGallery": "Back to Gallery",
+  "format": "Format",
+  "category": "Category",
+  "dimensions": "Dimensions",
+  "volume": "Volume",
+  "printThis": "Print This Model"
+}

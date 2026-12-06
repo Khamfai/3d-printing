@@ -1,0 +1,24 @@
+{
+  "title": "ຊຳລະເງິນ",
+  "shippingAddress": "ທີ່ຢູ່ຈັດສົ່ງ",
+  "street": "ຖະໜົນ / ບ້ານ",
+  "city": "ເມືອງ",
+  "state": "ແຂວງ",
+  "postalCode": "ລະຫັດໄປສະນີ",
+  "country": "ປະເທດ",
+  "notes": "ໝາຍເຫດ (ບໍ່ບັງຄັບ)",
+  "notesPlaceholder": "ຄຳແນະນຳພິເສດ...",
+  "orderSummary": "ສະຫຼຸບຄຳສັ່ງຊື້",
+  "quantity": "ຈຳນວນ: {quantity}",
+  "total": "ລວມທັງໝົດ",
+  "placeOrder": "ສັ່ງຊື້ - {total}",
+  "stripeNotice": "ການຊຳລະເງິນຈະດຳເນີນຜ່ານ Stripe ຫຼັງຈາກຢືນຢັນຄຳສັ່ງຊື້ແລ້ວ",
+  "orderFailed": "ສັ່ງຊື້ບໍ່ສຳເລັດ",
+  "success": {
+    "title": "ສັ່ງຊື້ສຳເລັດແລ້ວ!",
+    "message": "ຂອບໃຈສຳລັບຄຳສັ່ງຊື້ຂອງທ່ານ. ພວກເຮົາຈະເລີ່ມດຳເນີນການໃນໄວໆນີ້.",
+    "orderNumber": "ຄຳສັ່ງຊື້ #{id}",
+    "viewOrder": "ເບິ່ງຄຳສັ່ງຊື້",
+    "continueBrowsing": "ເລືອກຊົມຕໍ່"
+  }
+}

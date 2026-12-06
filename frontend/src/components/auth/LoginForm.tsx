@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useAuthStore } from "@/store/auth-store";
@@ -10,6 +11,7 @@ import { authAPI } from "@/services/auth.service";
 
 export function LoginForm() {
   const router = useRouter();
+  const t = useTranslations("auth");
   const setAuth = useAuthStore((s) => s.setAuth);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,10 +30,10 @@ export function LoginForm() {
         localStorage.setItem("auth-token", res.data.token);
         router.push(res.data.user.role === "ADMIN" ? "/admin" : "/dashboard");
       } else {
-        setError(res.message || "Login failed");
+        setError(res.message || t("login.failed"));
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
+      setError(err instanceof Error ? err.message : t("login.failed"));
     } finally {
       setIsLoading(false);
     }
@@ -40,7 +42,7 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <Input
-        label="Email"
+        label={t("fields.email")}
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
@@ -48,7 +50,7 @@ export function LoginForm() {
         autoComplete="email"
       />
       <Input
-        label="Password"
+        label={t("fields.password")}
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
@@ -61,12 +63,12 @@ export function LoginForm() {
       )}
 
       <Button type="submit" className="w-full" isLoading={isLoading}>
-        Sign In
+        {t("login.submit")}
       </Button>
 
       <p className="text-center text-sm text-gray-500">
-        Don&apos;t have an account?{" "}
-        <Link href="/register" className="text-brand-600 hover:text-brand-700 font-medium">Sign Up</Link>
+        {t("login.noAccount")}{" "}
+        <Link href="/register" className="text-brand-600 hover:text-brand-700 font-medium">{t("login.signUpLink")}</Link>
       </p>
     </form>
   );

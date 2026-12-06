@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { Model3D } from "@/types";
@@ -8,12 +9,15 @@ interface FeaturedModelsProps {
 }
 
 export function FeaturedModels({ models }: FeaturedModelsProps) {
+  const t = useTranslations("home.featured");
+  const tGallery = useTranslations("gallery");
+
   return (
     <section className="py-16 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900">Featured Models</h2>
-          <p className="mt-2 text-gray-500">Explore our curated collection of 3D printable models</p>
+          <h2 className="text-3xl font-bold text-gray-900">{t("title")}</h2>
+          <p className="mt-2 text-gray-500">{t("subtitle")}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -27,7 +31,7 @@ export function FeaturedModels({ models }: FeaturedModelsProps) {
                 </div>
                 <CardContent>
                   <h3 className="font-semibold text-gray-900 truncate">{model.name}</h3>
-                  <p className="text-xs text-gray-500 mt-1">{model.category || "General"}</p>
+                  <p className="text-xs text-gray-500 mt-1">{model.category || tGallery("generalCategory")}</p>
                   {model.dimensionX && (
                     <p className="text-xs text-gray-400 mt-1 font-mono">
                       {model.dimensionX} x {model.dimensionY} x {model.dimensionZ} mm
@@ -41,7 +45,7 @@ export function FeaturedModels({ models }: FeaturedModelsProps) {
 
         <div className="text-center mt-8">
           <Link href="/gallery">
-            <Button variant="outline" size="lg">View All Models</Button>
+            <Button variant="outline" size="lg">{t("viewAll")}</Button>
           </Link>
         </div>
       </div>

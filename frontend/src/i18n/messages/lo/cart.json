@@ -1,0 +1,18 @@
+{
+  "title": "ກະຕ່າສິນຄ້າ",
+  "emptyTitle": "ກະຕ່າສິນຄ້າຂອງທ່ານຍັງຫວ່າງຢູ່",
+  "emptyDescription": "ເພີ່ມໂມເດວ 3D ເພື່ອເລີ່ມຕົ້ນ",
+  "browseGallery": "ເບິ່ງຄັງໂມເດວ",
+  "itemsInCart": "ມີ {count, plural, other {# ລາຍການ}} ໃນກະຕ່າຂອງທ່ານ",
+  "orderSummary": "ສະຫຼຸບຄຳສັ່ງຊື້",
+  "total": "ລວມທັງໝົດ",
+  "proceedToCheckout": "ດຳເນີນການຊຳລະເງິນ",
+  "drawerTitle": "ກະຕ່າສິນຄ້າ ({count})",
+  "closeCart": "ປິດກະຕ່າສິນຄ້າ",
+  "viewCartAndCheckout": "ເບິ່ງກະຕ່າ ແລະ ຊຳລະເງິນ",
+  "infill": "ຄວາມໜາແໜ້ນພາຍໃນ {percent}%",
+  "decreaseQuantity": "ຫຼຸດຈຳນວນ",
+  "increaseQuantity": "ເພີ່ມຈຳນວນ",
+  "remove": "ລຶບອອກ",
+  "eachPrice": "{price} ຕໍ່ຊິ້ນ"
+}

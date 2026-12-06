@@ -1,6 +1,7 @@
 "use client";
 
-import { formatCurrency, QUALITY_OPTIONS } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/useFormat";
 import { useCartStore } from "@/store/cart-store";
 import type { CartItem as CartItemType } from "@/types";
 
@@ -10,7 +11,9 @@ interface CartItemProps {
 
 export function CartItem({ item }: CartItemProps) {
   const { removeItem, updateQuantity } = useCartStore();
-  const quality = QUALITY_OPTIONS.find((q) => q.value === item.quality);
+  const t = useTranslations("cart");
+  const tQuality = useTranslations("quality");
+  const format = useFormat();
 
   return (
     <div className="flex gap-4 py-4 border-b border-gray-100 last:border-0">
@@ -25,7 +28,7 @@ export function CartItem({ item }: CartItemProps) {
       <div className="flex-1 min-w-0">
         <p className="font-medium text-gray-900 truncate">{item.modelName}</p>
         <p className="text-xs text-gray-500 mt-0.5">
-          {item.materialName} &middot; {quality?.label || item.quality} &middot; {item.infillPercent}% infill
+          {item.materialName} &middot; {tQuality(`${item.quality}.label`)} &middot; {t("infill", { percent: item.infillPercent })}
         </p>
 
         <div className="flex items-center gap-3 mt-2">
@@ -33,7 +36,7 @@ export function CartItem({ item }: CartItemProps) {
             <button
               onClick={() => updateQuantity(item.id, item.quantity - 1)}
               className="px-2 py-1 text-gray-500 hover:text-gray-700"
-              aria-label="Decrease quantity"
+              aria-label={t("decreaseQuantity")}
             >
               -
             </button>
@@ -41,7 +44,7 @@ export function CartItem({ item }: CartItemProps) {
             <button
               onClick={() => updateQuantity(item.id, item.quantity + 1)}
               className="px-2 py-1 text-gray-500 hover:text-gray-700"
-              aria-label="Increase quantity"
+              aria-label={t("increaseQuantity")}
             >
               +
             </button>
@@ -50,16 +53,16 @@ export function CartItem({ item }: CartItemProps) {
             onClick={() => removeItem(item.id)}
             className="text-xs text-red-500 hover:text-red-700"
           >
-            Remove
+            {t("remove")}
           </button>
         </div>
       </div>
 
       {/* Price */}
       <div className="text-right shrink-0">
-        <p className="font-medium text-gray-900">{formatCurrency(item.unitPrice * item.quantity)}</p>
+        <p className="font-medium text-gray-900">{format.currency(item.unitPrice * item.quantity)}</p>
         {item.quantity > 1 && (
-          <p className="text-xs text-gray-500">{formatCurrency(item.unitPrice)} each</p>
+          <p className="text-xs text-gray-500">{t("eachPrice", { price: format.currency(item.unitPrice) })}</p>
         )}
       </div>
     </div>

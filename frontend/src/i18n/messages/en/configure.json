@@ -1,0 +1,13 @@
+{
+  "title": "Configure Print Settings",
+  "configuring": "Configuring: {name}",
+  "description": "Select materials and settings for your print",
+  "quality": "Quality",
+  "qualityOption": "{label} - {description}",
+  "infill": "Infill: {percent}%",
+  "quantity": "Quantity",
+  "decreaseQuantity": "Decrease quantity",
+  "increaseQuantity": "Increase quantity",
+  "addToCart": "Add to Cart",
+  "customModel": "Custom Model"
+}

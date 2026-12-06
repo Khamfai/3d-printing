@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
@@ -8,6 +9,8 @@ import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/Skeleton";
+
+type ViewerError = { kind: "loadFailed" } | { kind: "unsupportedFormat"; format: string };
 
 interface ThreeViewerProps {
   modelUrl?: string;
@@ -26,6 +29,7 @@ export function ThreeViewer({
   className,
   onLoad,
 }: ThreeViewerProps) {
+  const t = useTranslations("viewer");
   const containerRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
@@ -35,7 +39,7 @@ export function ThreeViewer({
   const modelRef = useRef<THREE.Object3D | null>(null);
 
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ViewerError | null>(null);
   const [dimensions, setDimensions] = useState<{ x: number; y: number; z: number } | null>(null);
 
   // Initialize scene
@@ -177,7 +181,7 @@ export function ThreeViewer({
     };
 
     const onError = (err: unknown) => {
-      setError("Failed to load 3D model");
+      setError({ kind: "loadFailed" });
       setIsLoading(false);
       console.error("Model load error:", err);
     };
@@ -218,7 +222,7 @@ export function ThreeViewer({
           onError
         );
       } else {
-        setError(`Unsupported format: ${format}`);
+        setError({ kind: "unsupportedFormat", format });
         setIsLoading(false);
       }
     } catch (err) {
@@ -241,13 +245,13 @@ export function ThreeViewer({
 
   return (
     <div className={cn("relative w-full rounded-xl overflow-hidden bg-slate-50 border border-gray-200", className)}>
-      <div ref={containerRef} className="w-full h-[400px] lg:h-[500px]" aria-label="3D model viewer" />
+      <div ref={containerRef} className="w-full h-[400px] lg:h-[500px]" aria-label={t("label")} />
 
       {isLoading && !error && (
         <div className="absolute inset-0 flex items-center justify-center bg-slate-50/80">
           <div className="text-center">
             <div className="animate-spin w-8 h-8 border-4 border-brand-200 border-t-brand-600 rounded-full mx-auto" />
-            <p className="mt-2 text-sm text-gray-500">Loading 3D model...</p>
+            <p className="mt-2 text-sm text-gray-500">{t("loading")}</p>
           </div>
         </div>
       )}
@@ -258,14 +262,16 @@ export function ThreeViewer({
             <svg className="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
             </svg>
-            <p className="text-sm">{error}</p>
+            <p className="text-sm">
+              {error.kind === "unsupportedFormat" ? t("unsupportedFormat", { format: error.format }) : t("loadFailed")}
+            </p>
           </div>
         </div>
       )}
 
       {showDimensions && dimensions && !isLoading && (
         <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur rounded-lg px-3 py-2 text-xs font-mono shadow-xs">
-          <span className="text-gray-500">Dimensions:</span>{" "}
+          <span className="text-gray-500">{t("dimensions")}</span>{" "}
           <span className="text-gray-900">{dimensions.x} x {dimensions.y} x {dimensions.z} mm</span>
         </div>
       )}
@@ -273,7 +279,7 @@ export function ThreeViewer({
       {/* Controls hint */}
       {!isLoading && !error && (
         <div className="absolute top-3 right-3 bg-white/90 backdrop-blur rounded-lg px-3 py-1.5 text-xs text-gray-500 shadow-xs">
-          Drag to rotate &middot; Scroll to zoom
+          {t("controlsHint")}
         </div>
       )}
     </div>

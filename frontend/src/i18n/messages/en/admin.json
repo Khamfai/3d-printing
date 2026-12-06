@@ -1,0 +1,87 @@
+{
+  "active": "Active",
+  "inactive": "Inactive",
+  "create": "Create",
+  "update": "Update",
+  "dashboard": {
+    "title": "Admin Dashboard",
+    "description": "Overview of your 3D printing service",
+    "totalOrders": "Total Orders",
+    "pendingOrders": "Pending Orders",
+    "totalRevenue": "Total Revenue",
+    "recentOrders": "Recent Orders",
+    "noOrders": "No orders yet"
+  },
+  "orders": {
+    "title": "Order Management",
+    "description": "View and manage all customer orders",
+    "allStatuses": "All Statuses",
+    "filterByStatus": "Filter by status"
+  },
+  "orderDetail": {
+    "notFound": "Order Not Found",
+    "backToOrders": "Back to Orders",
+    "title": "Order #{id}",
+    "customerLine": "{name} ({email}) · {date}",
+    "nextStatus": "Next status",
+    "updateStatus": "Update Status",
+    "items": "Items",
+    "modelFallback": "Model",
+    "total": "Total",
+    "transitions": {
+      "PAID": "Mark as Paid",
+      "PRINTING": "Start Printing",
+      "FINISHED": "Mark as Finished",
+      "SHIPPED": "Mark as Shipped",
+      "COMPLETED": "Mark as Completed",
+      "CANCELLED": "Cancel Order"
+    }
+  },
+  "materials": {
+    "title": "Materials",
+    "description": "Manage printing materials and their properties",
+    "add": "Add Material",
+    "editTitle": "Edit Material",
+    "density": "Density: {density} g/cm³",
+    "cost": "Cost: ${cost}/g",
+    "deleteConfirm": "Delete this material?",
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "density": "Density (g/cm3)",
+      "costPerGram": "Cost per gram ($)"
+    }
+  },
+  "models": {
+    "title": "3D Models",
+    "description": "Manage sample and user-uploaded models",
+    "columns": {
+      "name": "Name",
+      "format": "Format",
+      "category": "Category",
+      "type": "Type",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "sample": "Sample",
+    "upload": "Upload",
+    "deleteConfirm": "Delete this model?"
+  },
+  "pricing": {
+    "title": "Pricing Rules",
+    "description": "Configure pricing formulas for print estimation",
+    "add": "Add Rule",
+    "addTitle": "Add Pricing Rule",
+    "editTitle": "Edit Pricing Rule",
+    "machine": "Machine: ${cost}/hr",
+    "markup": "Markup: {percent}%",
+    "minimum": "Min: ${price}",
+    "deleteConfirm": "Delete this pricing rule?",
+    "fields": {
+      "ruleName": "Rule Name",
+      "machineCost": "Machine Cost ($/hour)",
+      "markup": "Markup (%)",
+      "minimumPrice": "Minimum Price ($)"
+    }
+  }
+}

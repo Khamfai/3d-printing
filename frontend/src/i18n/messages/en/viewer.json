@@ -1,0 +1,8 @@
+{
+  "label": "3D model viewer",
+  "loading": "Loading 3D model...",
+  "loadFailed": "Failed to load 3D model",
+  "unsupportedFormat": "Unsupported format: {format}",
+  "dimensions": "Dimensions:",
+  "controlsHint": "Drag to rotate · Scroll to zoom"
+}

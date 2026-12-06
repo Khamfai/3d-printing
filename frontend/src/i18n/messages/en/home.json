@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "titleLine1": "Bring Your Ideas",
+    "titleLine2": "to Life in 3D",
+    "subtitle": "Upload your 3D model, choose materials and settings, get an instant quote, and receive your professional-quality print delivered to your door.",
+    "uploadCta": "Upload Your Model",
+    "browseCta": "Browse Gallery",
+    "statMaterials": "Materials",
+    "statLayerHeight": "Min Layer Height",
+    "statFileSize": "Max File Size"
+  },
+  "featured": {
+    "title": "Featured Models",
+    "subtitle": "Explore our curated collection of 3D printable models",
+    "viewAll": "View All Models"
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "subtitle": "Four simple steps from design to delivery",
+    "steps": {
+      "upload": {
+        "title": "Upload Your Model",
+        "description": "Upload your STL, OBJ, or GLTF file. Preview it in our interactive 3D viewer."
+      },
+      "configure": {
+        "title": "Configure Settings",
+        "description": "Choose material, color, quality, and infill. See real-time pricing as you customize."
+      },
+      "order": {
+        "title": "Place Your Order",
+        "description": "Review your order, pay securely with Stripe, and we'll start printing."
+      },
+      "receive": {
+        "title": "Receive Your Print",
+        "description": "Track your order status in real-time. We ship when your print is ready."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to Start Printing?",
+    "description": "Upload your 3D model and get an instant quote. High-quality prints shipped to your door."
+  }
+}

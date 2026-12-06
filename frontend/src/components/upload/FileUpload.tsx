@@ -2,8 +2,14 @@
 
 import { useState, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
+import { useTranslations } from "next-intl";
 import { cn, formatFileSize, getFileExtension, ALLOWED_MODEL_FORMATS, MAX_FILE_SIZE } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+
+type UploadError = "invalidFormat" | "fileTooLarge";
+
+const SUPPORTED_FORMATS_LABEL = ALLOWED_MODEL_FORMATS.map((f) => f.slice(1).toUpperCase()).join(", ");
+const MAX_FILE_SIZE_LABEL = `${MAX_FILE_SIZE / (1024 * 1024)}MB`;
 
 interface FileUploadProps {
   onFileSelect: (file: File) => void;
@@ -12,7 +18,8 @@ interface FileUploadProps {
 }
 
 export function FileUpload({ onFileSelect, isUploading, uploadProgress }: FileUploadProps) {
-  const [error, setError] = useState<string | null>(null);
+  const t = useTranslations("upload.dropzone");
+  const [error, setError] = useState<UploadError | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const onDrop = useCallback(
@@ -23,12 +30,12 @@ export function FileUpload({ onFileSelect, isUploading, uploadProgress }: FileUp
 
       const ext = `.${getFileExtension(file.name)}`;
       if (!ALLOWED_MODEL_FORMATS.includes(ext)) {
-        setError(`Invalid format. Supported: ${ALLOWED_MODEL_FORMATS.join(", ")}`);
+        setError("invalidFormat");
         return;
       }
 
       if (file.size > MAX_FILE_SIZE) {
-        setError("File size exceeds 100MB limit");
+        setError("fileTooLarge");
         return;
       }
 
@@ -65,21 +72,23 @@ export function FileUpload({ onFileSelect, isUploading, uploadProgress }: FileUp
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
         </svg>
         {isDragActive ? (
-          <p className="text-brand-600 font-medium">Drop your 3D model here</p>
+          <p className="text-brand-600 font-medium">{t("dropHere")}</p>
         ) : (
           <>
-            <p className="text-gray-700 font-medium">Drag & drop your 3D model file</p>
-            <p className="text-sm text-gray-500 mt-1">or click to browse</p>
+            <p className="text-gray-700 font-medium">{t("dragDrop")}</p>
+            <p className="text-sm text-gray-500 mt-1">{t("clickToBrowse")}</p>
           </>
         )}
         <p className="text-xs text-gray-400 mt-3">
-          Supported: STL, OBJ, GLTF, GLB, 3MF &middot; Max 100MB
+          {t("supported", { formats: SUPPORTED_FORMATS_LABEL, maxSize: MAX_FILE_SIZE_LABEL })}
         </p>
       </div>
 
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700" role="alert">
-          {error}
+          {error === "invalidFormat"
+            ? t("invalidFormat", { formats: SUPPORTED_FORMATS_LABEL })
+            : t("fileTooLarge", { maxSize: MAX_FILE_SIZE_LABEL })}
         </div>
       )}
 

@@ -21,7 +21,8 @@
   --color-status-completed: #22c55e;
   --color-status-cancelled: #ef4444;
 
-  --font-sans: "Inter", system-ui, sans-serif;
+  /* Inter has no Lao glyphs, so Lao text falls through to Noto Sans Lao. */
+  --font-sans: var(--font-inter), var(--font-lao), "Lao UI", "Lao Sangam MN", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
   --animate-shimmer: shimmer 2s infinite linear;

@@ -1,0 +1,17 @@
+{
+  "title": "Upload 3D Model",
+  "description": "Upload your 3D model file to preview and configure for printing",
+  "signInNotice": "Please <link>sign in</link> to upload and order prints. You can still preview models locally.",
+  "previewTitle": "3D Preview",
+  "continue": "Continue to Configure →",
+  "uploadedModelName": "Uploaded Model",
+  "dropzone": {
+    "dropHere": "Drop your 3D model here",
+    "dragDrop": "Drag & drop your 3D model file",
+    "clickToBrowse": "or click to browse",
+    "supported": "Supported: {formats} · Max {maxSize}",
+    "invalidFormat": "Invalid format. Supported: {formats}",
+    "fileTooLarge": "File size exceeds {maxSize} limit"
+  },
+  "uploadFailed": "Upload failed. Please check your connection and try again."
+}

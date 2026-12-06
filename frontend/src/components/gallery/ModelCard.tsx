@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/Card";
 import type { Model3D } from "@/types";
 
@@ -7,6 +8,8 @@ interface ModelCardProps {
 }
 
 export function ModelCard({ model }: ModelCardProps) {
+  const t = useTranslations("gallery");
+
   return (
     <Link href={`/gallery/${model.slug}`}>
       <Card hover className="h-full group">
@@ -30,7 +33,7 @@ export function ModelCard({ model }: ModelCardProps) {
           )}
           <div className="flex items-center justify-between mt-3">
             <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
-              {model.category || "General"}
+              {model.category || t("generalCategory")}
             </span>
             {model.dimensionX && (
               <span className="text-xs text-gray-400 font-mono">

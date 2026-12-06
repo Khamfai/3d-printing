@@ -3,12 +3,14 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 
 function CheckoutSuccessContent() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("orderId");
+  const t = useTranslations("checkout.success");
 
   return (
     <div className="container-page max-w-lg">
@@ -20,25 +22,23 @@ function CheckoutSuccessContent() {
             </svg>
           </div>
 
-          <h1 className="text-2xl font-bold text-gray-900">Order Placed!</h1>
-          <p className="text-gray-500 mt-2">
-            Thank you for your order. We&apos;ll start processing it soon.
-          </p>
+          <h1 className="text-2xl font-bold text-gray-900">{t("title")}</h1>
+          <p className="text-gray-500 mt-2">{t("message")}</p>
 
           {orderId && (
             <p className="mt-4 font-mono text-sm bg-gray-50 rounded-lg px-4 py-2 inline-block">
-              Order #{orderId.slice(0, 8)}
+              {t("orderNumber", { id: orderId.slice(0, 8) })}
             </p>
           )}
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             {orderId && (
               <Link href={`/dashboard/orders/${orderId}`}>
-                <Button>View Order</Button>
+                <Button>{t("viewOrder")}</Button>
               </Link>
             )}
             <Link href="/gallery">
-              <Button variant="outline">Continue Browsing</Button>
+              <Button variant="outline">{t("continueBrowsing")}</Button>
             </Link>
           </div>
         </CardContent>
@@ -48,8 +48,10 @@ function CheckoutSuccessContent() {
 }
 
 export default function CheckoutSuccessPage() {
+  const tCommon = useTranslations("common");
+
   return (
-    <Suspense fallback={<div className="container-page max-w-lg text-center py-12">Loading...</div>}>
+    <Suspense fallback={<div className="container-page max-w-lg text-center py-12">{tCommon("loading")}</div>}>
       <CheckoutSuccessContent />
     </Suspense>
   );

@@ -1,30 +1,24 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/types";
 
 const STEPS: OrderStatus[] = ["PENDING", "PAID", "PRINTING", "FINISHED", "SHIPPED", "COMPLETED"];
-const STEP_LABELS: Record<string, string> = {
-  PENDING: "Pending",
-  PAID: "Paid",
-  PRINTING: "Printing",
-  FINISHED: "Finished",
-  SHIPPED: "Shipped",
-  COMPLETED: "Completed",
-};
 
 interface OrderStatusTrackerProps {
   currentStatus: OrderStatus;
 }
 
 export function OrderStatusTracker({ currentStatus }: OrderStatusTrackerProps) {
+  const t = useTranslations("orderStatus");
   const currentIndex = STEPS.indexOf(currentStatus);
   const isCancelled = currentStatus === "CANCELLED";
 
   if (isCancelled) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-        <p className="text-red-700 font-medium">Order Cancelled</p>
+        <p className="text-red-700 font-medium">{t("cancelledBanner")}</p>
       </div>
     );
   }
@@ -74,7 +68,7 @@ export function OrderStatusTracker({ currentStatus }: OrderStatusTrackerProps) {
                   isCurrent ? "text-brand-600 font-medium" : "text-gray-500"
                 )}
               >
-                {STEP_LABELS[step]}
+                {t(step)}
               </span>
             </div>
           );

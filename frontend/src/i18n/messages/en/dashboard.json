@@ -1,0 +1,31 @@
+{
+  "welcome": "Welcome back, {name}",
+  "defaultName": "User",
+  "description": "Manage your orders and uploaded models",
+  "uploadModel": "Upload Model",
+  "uploadModelDesc": "Upload a new 3D model",
+  "browseGallery": "Browse Gallery",
+  "browseGalleryDesc": "Explore sample models",
+  "myOrders": "My Orders",
+  "myOrdersDesc": "View order history",
+  "recentOrders": "Recent Orders",
+  "noOrders": "No orders yet",
+  "noOrdersDesc": "Place your first order to get started",
+  "orders": {
+    "title": "My Orders",
+    "description": "View and track all your orders",
+    "emptyDesc": "Your order history will appear here"
+  },
+  "orderDetail": {
+    "notFound": "Order Not Found",
+    "backToOrders": "Back to Orders",
+    "title": "Order #{id}",
+    "placedOn": "Placed on {date}",
+    "items": "Order Items",
+    "modelFallback": "Model",
+    "infill": "{percent}% infill",
+    "quantity": "Qty: {quantity}",
+    "status": "Status",
+    "total": "Total"
+  }
+}

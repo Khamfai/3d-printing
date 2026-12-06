@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { MaterialSelector } from "@/components/pricing/MaterialSelector";
 import { ColorPicker } from "@/components/pricing/ColorPicker";
@@ -21,6 +22,8 @@ export default function ConfigurePage() {
   const addItem = useCartStore((s) => s.addItem);
   const [materials, setMaterials] = useState<Material[]>([]);
   const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(null);
+  const t = useTranslations("configure");
+  const tQuality = useTranslations("quality");
 
   const { estimate, isLoading: pricingLoading, error: pricingError } = usePricing({
     modelId: config.modelId || undefined,
@@ -44,7 +47,7 @@ export default function ConfigurePage() {
         }
       }
     }).catch(console.error);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []); // Load materials once on mount; config is read only to pick a default.
 
   const handleMaterialSelect = (material: Material) => {
     config.setMaterial(material.id, material.name);
@@ -58,7 +61,7 @@ export default function ConfigurePage() {
     if (!estimate) return;
     addItem({
       modelId: config.modelId,
-      modelName: config.modelName || "Custom Model",
+      modelName: config.modelName || t("customModel"),
       modelSlug: "",
       materialId: config.materialId,
       materialName: config.materialName,
@@ -76,8 +79,8 @@ export default function ConfigurePage() {
   return (
     <div className="container-page">
       <PageHeader
-        title="Configure Print Settings"
-        description={config.modelName ? `Configuring: ${config.modelName}` : "Select materials and settings for your print"}
+        title={t("title")}
+        description={config.modelName ? t("configuring", { name: config.modelName }) : t("description")}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -99,15 +102,18 @@ export default function ConfigurePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <Select
-              label="Quality"
-              options={QUALITY_OPTIONS.map((q) => ({ value: q.value, label: `${q.label} - ${q.description}` }))}
+              label={t("quality")}
+              options={QUALITY_OPTIONS.map((q) => ({
+                value: q.value,
+                label: t("qualityOption", { label: tQuality(`${q.value}.label`), description: tQuality(`${q.value}.description`) }),
+              }))}
               value={config.quality}
               onChange={(e) => config.setQuality(e.target.value as "DRAFT" | "STANDARD" | "HIGH")}
             />
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Infill: {config.infillPercent}%
+                {t("infill", { percent: config.infillPercent })}
               </label>
               <input
                 type="range"
@@ -124,15 +130,17 @@ export default function ConfigurePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{t("quantity")}</label>
               <div className="flex items-center border rounded-lg">
                 <button
                   onClick={() => config.setQuantity(config.quantity - 1)}
+                  aria-label={t("decreaseQuantity")}
                   className="px-4 py-2 text-gray-500 hover:text-gray-700"
                 >-</button>
                 <span className="flex-1 text-center font-medium">{config.quantity}</span>
                 <button
                   onClick={() => config.setQuantity(config.quantity + 1)}
+                  aria-label={t("increaseQuantity")}
                   className="px-4 py-2 text-gray-500 hover:text-gray-700"
                 >+</button>
               </div>
@@ -154,7 +162,7 @@ export default function ConfigurePage() {
             className="w-full"
             size="lg"
           >
-            Add to Cart
+            {t("addToCart")}
           </Button>
         </div>
       </div>

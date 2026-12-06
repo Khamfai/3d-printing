@@ -1,0 +1,16 @@
+{
+  "material": "ວັດສະດຸ",
+  "perGram": "{price}/g",
+  "color": "ສີ",
+  "selectColor": "ເລືອກສີ {name}",
+  "selectedColor": "ທີ່ເລືອກ: {name}",
+  "estimateTitle": "ປະເມີນລາຄາ",
+  "materialCost": "ຄ່າວັດສະດຸ",
+  "timeCost": "ຄ່າເວລາພິມ",
+  "estimatedTime": "ເວລາພິມໂດຍປະມານ",
+  "hours": "{hours} ຊົ່ວໂມງ",
+  "pricePerUnit": "ລາຄາຕໍ່ຊິ້ນ",
+  "total": "ລວມທັງໝົດ",
+  "selectMaterialPrompt": "ເລືອກວັດສະດຸເພື່ອເບິ່ງລາຄາ",
+  "estimateFailed": "ບໍ່ສາມາດປະເມີນລາຄາໄດ້"
+}

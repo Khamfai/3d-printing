@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -9,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/Card";
 import { useCartStore, selectCartTotal } from "@/store/cart-store";
 import { useAuthStore } from "@/store/auth-store";
 import { ordersAPI } from "@/services/orders.service";
-import { formatCurrency } from "@/lib/utils";
+import { useFormat } from "@/i18n/useFormat";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -18,6 +19,8 @@ export default function CheckoutPage() {
   const { isAuthenticated } = useAuthStore();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const t = useTranslations("checkout");
+  const format = useFormat();
 
   const [address, setAddress] = useState({
     street: "",
@@ -58,10 +61,10 @@ export default function CheckoutPage() {
         clearCart();
         router.push(`/checkout/success?orderId=${res.data?.id}`);
       } else {
-        setError(res.message || "Order failed");
+        setError(res.message || t("orderFailed"));
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Order failed");
+      setError(err instanceof Error ? err.message : t("orderFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -74,7 +77,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="container-page max-w-4xl">
-      <PageHeader title="Checkout" />
+      <PageHeader title={t("title")} />
 
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -82,21 +85,21 @@ export default function CheckoutPage() {
           <div className="space-y-6">
             <Card>
               <CardContent className="space-y-4">
-                <h3 className="text-lg font-semibold">Shipping Address</h3>
-                <Input label="Street" value={address.street} onChange={(e) => setAddress({ ...address, street: e.target.value })} required />
+                <h3 className="text-lg font-semibold">{t("shippingAddress")}</h3>
+                <Input label={t("street")} value={address.street} onChange={(e) => setAddress({ ...address, street: e.target.value })} required />
                 <div className="grid grid-cols-2 gap-4">
-                  <Input label="City" value={address.city} onChange={(e) => setAddress({ ...address, city: e.target.value })} required />
-                  <Input label="State" value={address.state} onChange={(e) => setAddress({ ...address, state: e.target.value })} required />
+                  <Input label={t("city")} value={address.city} onChange={(e) => setAddress({ ...address, city: e.target.value })} required />
+                  <Input label={t("state")} value={address.state} onChange={(e) => setAddress({ ...address, state: e.target.value })} required />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <Input label="Postal Code" value={address.postalCode} onChange={(e) => setAddress({ ...address, postalCode: e.target.value })} required />
-                  <Input label="Country" value={address.country} onChange={(e) => setAddress({ ...address, country: e.target.value })} required />
+                  <Input label={t("postalCode")} value={address.postalCode} onChange={(e) => setAddress({ ...address, postalCode: e.target.value })} required />
+                  <Input label={t("country")} value={address.country} onChange={(e) => setAddress({ ...address, country: e.target.value })} required />
                 </div>
                 <Input
-                  label="Notes (optional)"
+                  label={t("notes")}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Special instructions..."
+                  placeholder={t("notesPlaceholder")}
                 />
               </CardContent>
             </Card>
@@ -106,19 +109,19 @@ export default function CheckoutPage() {
           <div>
             <Card>
               <CardContent className="space-y-4">
-                <h3 className="text-lg font-semibold">Order Summary</h3>
+                <h3 className="text-lg font-semibold">{t("orderSummary")}</h3>
                 {items.map((item) => (
                   <div key={item.id} className="flex justify-between text-sm py-2 border-b">
                     <div>
                       <p className="font-medium">{item.modelName}</p>
-                      <p className="text-xs text-gray-500">{item.materialName} &middot; Qty: {item.quantity}</p>
+                      <p className="text-xs text-gray-500">{item.materialName} &middot; {t("quantity", { quantity: item.quantity })}</p>
                     </div>
-                    <p className="font-medium">{formatCurrency(item.unitPrice * item.quantity)}</p>
+                    <p className="font-medium">{format.currency(item.unitPrice * item.quantity)}</p>
                   </div>
                 ))}
                 <div className="flex justify-between text-lg font-bold pt-2">
-                  <span>Total</span>
-                  <span className="text-brand-600">{formatCurrency(total)}</span>
+                  <span>{t("total")}</span>
+                  <span className="text-brand-600">{format.currency(total)}</span>
                 </div>
 
                 {error && (
@@ -126,11 +129,11 @@ export default function CheckoutPage() {
                 )}
 
                 <Button type="submit" className="w-full" size="lg" isLoading={isSubmitting}>
-                  Place Order - {formatCurrency(total)}
+                  {t("placeOrder", { total: format.currency(total) })}
                 </Button>
 
                 <p className="text-xs text-gray-400 text-center">
-                  Payment will be processed via Stripe after order confirmation
+                  {t("stripeNotice")}
                 </p>
               </CardContent>
             </Card>

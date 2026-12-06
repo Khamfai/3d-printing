@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -11,6 +12,9 @@ import { pricingAPI } from "@/services/pricing.service";
 import type { PricingRule } from "@/types";
 
 export default function AdminPricingPage() {
+  const t = useTranslations("admin.pricing");
+  const tAdmin = useTranslations("admin");
+  const tCommon = useTranslations("common");
   const [rules, setRules] = useState<PricingRule[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -68,7 +72,7 @@ export default function AdminPricingPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this pricing rule?")) return;
+    if (!confirm(t("deleteConfirm"))) return;
     await pricingAPI.deleteRule(id);
     loadRules();
   };
@@ -76,9 +80,9 @@ export default function AdminPricingPage() {
   return (
     <div>
       <PageHeader
-        title="Pricing Rules"
-        description="Configure pricing formulas for print estimation"
-        action={<Button onClick={openCreate}>Add Rule</Button>}
+        title={t("title")}
+        description={t("description")}
+        action={<Button onClick={openCreate}>{t("add")}</Button>}
       />
 
       {isLoading ? (
@@ -96,18 +100,18 @@ export default function AdminPricingPage() {
                   <div className="flex items-center gap-3">
                     <h3 className="font-semibold text-gray-900">{rule.name}</h3>
                     <span className={`text-xs px-2 py-0.5 rounded-full ${rule.isActive ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}>
-                      {rule.isActive ? "Active" : "Inactive"}
+                      {rule.isActive ? tAdmin("active") : tAdmin("inactive")}
                     </span>
                   </div>
                   <p className="text-sm text-gray-500 mt-1">
-                    Machine: ${rule.machineCostPerHour}/hr &middot;
-                    Markup: {rule.markupPercent}% &middot;
-                    Min: ${rule.minimumPrice}
+                    {t("machine", { cost: rule.machineCostPerHour })} &middot;{" "}
+                    {t("markup", { percent: rule.markupPercent })} &middot;{" "}
+                    {t("minimum", { price: rule.minimumPrice })}
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  <Button variant="outline" size="sm" onClick={() => openEdit(rule)}>Edit</Button>
-                  <Button variant="danger" size="sm" onClick={() => handleDelete(rule.id)}>Delete</Button>
+                  <Button variant="outline" size="sm" onClick={() => openEdit(rule)}>{tCommon("edit")}</Button>
+                  <Button variant="danger" size="sm" onClick={() => handleDelete(rule.id)}>{tCommon("delete")}</Button>
                 </div>
               </CardContent>
             </Card>
@@ -115,15 +119,15 @@ export default function AdminPricingPage() {
         </div>
       )}
 
-      <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={editingId ? "Edit Pricing Rule" : "Add Pricing Rule"}>
+      <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={editingId ? t("editTitle") : t("addTitle")}>
         <div className="space-y-4">
-          <Input label="Rule Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-          <Input label="Machine Cost ($/hour)" type="number" step="0.5" value={form.machineCostPerHour} onChange={(e) => setForm({ ...form, machineCostPerHour: e.target.value })} required />
-          <Input label="Markup (%)" type="number" step="1" value={form.markupPercent} onChange={(e) => setForm({ ...form, markupPercent: e.target.value })} required />
-          <Input label="Minimum Price ($)" type="number" step="0.5" value={form.minimumPrice} onChange={(e) => setForm({ ...form, minimumPrice: e.target.value })} required />
+          <Input label={t("fields.ruleName")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+          <Input label={t("fields.machineCost")} type="number" step="0.5" value={form.machineCostPerHour} onChange={(e) => setForm({ ...form, machineCostPerHour: e.target.value })} required />
+          <Input label={t("fields.markup")} type="number" step="1" value={form.markupPercent} onChange={(e) => setForm({ ...form, markupPercent: e.target.value })} required />
+          <Input label={t("fields.minimumPrice")} type="number" step="0.5" value={form.minimumPrice} onChange={(e) => setForm({ ...form, minimumPrice: e.target.value })} required />
           <div className="flex justify-end gap-3 pt-4">
-            <Button variant="outline" onClick={() => setShowModal(false)}>Cancel</Button>
-            <Button onClick={handleSave} isLoading={isSaving}>{editingId ? "Update" : "Create"}</Button>
+            <Button variant="outline" onClick={() => setShowModal(false)}>{tCommon("cancel")}</Button>
+            <Button onClick={handleSave} isLoading={isSaving}>{editingId ? tAdmin("update") : tAdmin("create")}</Button>
           </div>
         </div>
       </Modal>

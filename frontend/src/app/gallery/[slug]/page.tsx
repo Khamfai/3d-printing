@@ -4,11 +4,11 @@ import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { Badge } from "@/components/ui/Badge";
 import { modelsAPI } from "@/services/models.service";
 import { useConfigStore } from "@/store/config-store";
 import type { Model3D } from "@/types";
@@ -19,6 +19,7 @@ const ThreeViewer = dynamic(
 );
 
 export default function ModelDetailPage() {
+  const t = useTranslations("gallery");
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
   const setModel = useConfigStore((s) => s.setModel);
@@ -67,9 +68,9 @@ export default function ModelDetailPage() {
   if (!model) {
     return (
       <div className="container-page text-center py-20">
-        <h1 className="text-2xl font-bold text-gray-900">Model Not Found</h1>
-        <p className="text-gray-500 mt-2">The model you&apos;re looking for doesn&apos;t exist.</p>
-        <Link href="/gallery"><Button className="mt-4">Back to Gallery</Button></Link>
+        <h1 className="text-2xl font-bold text-gray-900">{t("notFoundTitle")}</h1>
+        <p className="text-gray-500 mt-2">{t("notFoundDescription")}</p>
+        <Link href="/gallery"><Button className="mt-4">{t("backToGallery")}</Button></Link>
       </div>
     );
   }
@@ -101,16 +102,16 @@ export default function ModelDetailPage() {
 
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-gray-500">Format</p>
+                  <p className="text-gray-500">{t("format")}</p>
                   <p className="font-medium">{model.format}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500">Category</p>
-                  <p className="font-medium">{model.category || "General"}</p>
+                  <p className="text-gray-500">{t("category")}</p>
+                  <p className="font-medium">{model.category || t("generalCategory")}</p>
                 </div>
                 {model.dimensionX && (
                   <div className="col-span-2">
-                    <p className="text-gray-500">Dimensions</p>
+                    <p className="text-gray-500">{t("dimensions")}</p>
                     <p className="font-mono font-medium">
                       {model.dimensionX} x {model.dimensionY} x {model.dimensionZ} mm
                     </p>
@@ -118,14 +119,14 @@ export default function ModelDetailPage() {
                 )}
                 {model.volumeCm3 && (
                   <div>
-                    <p className="text-gray-500">Volume</p>
+                    <p className="text-gray-500">{t("volume")}</p>
                     <p className="font-medium">{model.volumeCm3} cm&sup3;</p>
                   </div>
                 )}
               </div>
 
               <Button onClick={handlePrintThis} className="w-full" size="lg">
-                Print This Model
+                {t("printThis")}
               </Button>
             </CardContent>
           </Card>

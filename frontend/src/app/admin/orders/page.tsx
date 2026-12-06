@@ -1,26 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { OrderCard } from "@/components/order/OrderCard";
 import { Pagination } from "@/components/ui/Pagination";
 import { Select } from "@/components/ui/Select";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ordersAPI } from "@/services/orders.service";
-import type { Order } from "@/types";
+import type { Order, OrderStatus } from "@/types";
 
-const STATUS_OPTIONS = [
-  { value: "", label: "All Statuses" },
-  { value: "PENDING", label: "Pending" },
-  { value: "PAID", label: "Paid" },
-  { value: "PRINTING", label: "Printing" },
-  { value: "FINISHED", label: "Finished" },
-  { value: "SHIPPED", label: "Shipped" },
-  { value: "COMPLETED", label: "Completed" },
-  { value: "CANCELLED", label: "Cancelled" },
-];
+const STATUSES: OrderStatus[] = ["PENDING", "PAID", "PRINTING", "FINISHED", "SHIPPED", "COMPLETED", "CANCELLED"];
 
 export default function AdminOrdersPage() {
+  const t = useTranslations("admin.orders");
+  const tStatus = useTranslations("orderStatus");
   const [orders, setOrders] = useState<Order[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -37,17 +31,22 @@ export default function AdminOrdersPage() {
     }).catch(console.error).finally(() => setIsLoading(false));
   }, [page, status]);
 
+  const statusOptions = [
+    { value: "", label: t("allStatuses") },
+    ...STATUSES.map((value) => ({ value, label: tStatus(value) })),
+  ];
+
   return (
     <div>
-      <PageHeader title="Order Management" description="View and manage all customer orders" />
+      <PageHeader title={t("title")} description={t("description")} />
 
       <div className="mb-6">
         <Select
-          options={STATUS_OPTIONS}
+          options={statusOptions}
           value={status}
           onChange={(e) => { setStatus(e.target.value); setPage(1); }}
           className="w-48"
-          aria-label="Filter by status"
+          aria-label={t("filterByStatus")}
         />
       </div>
 
