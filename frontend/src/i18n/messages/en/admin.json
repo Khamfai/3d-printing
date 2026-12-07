@@ -65,7 +65,10 @@
     },
     "sample": "Sample",
     "upload": "Upload",
-    "deleteConfirm": "Delete this model?"
+    "deleteConfirm": "Delete this model?",
+    "preview": "Preview",
+    "previewTitle": "Preview: {name}",
+    "previewFailed": "Could not load the model file. Please try again."
   },
   "pricing": {
     "title": "Pricing Rules",

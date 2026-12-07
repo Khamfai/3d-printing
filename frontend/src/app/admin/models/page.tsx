@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Pagination } from "@/components/ui/Pagination";
+import { ModelPreviewModal } from "@/components/admin/ModelPreviewModal";
 import { modelsAPI } from "@/services/models.service";
 import { useFormat } from "@/i18n/useFormat";
 import type { Model3D } from "@/types";
@@ -19,6 +20,8 @@ export default function AdminModelsPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
+  const [previewModel, setPreviewModel] = useState<Model3D | null>(null);
+  const closePreview = useCallback(() => setPreviewModel(null), []);
 
   const loadModels = () => {
     setIsLoading(true);
@@ -74,8 +77,11 @@ export default function AdminModelsPage() {
                       )}
                     </td>
                     <td className="py-3 text-gray-500">{format.date(model.createdAt)}</td>
-                    <td className="py-3 text-right">
-                      <Button variant="danger" size="sm" onClick={() => handleDelete(model.id)}>{tCommon("delete")}</Button>
+                    <td className="py-3">
+                      <div className="flex justify-end gap-2">
+                        <Button variant="outline" size="sm" onClick={() => setPreviewModel(model)}>{t("preview")}</Button>
+                        <Button variant="danger" size="sm" onClick={() => handleDelete(model.id)}>{tCommon("delete")}</Button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -85,6 +91,8 @@ export default function AdminModelsPage() {
           <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
         </>
       )}
+
+      <ModelPreviewModal model={previewModel} onClose={closePreview} />
     </div>
   );
 }
